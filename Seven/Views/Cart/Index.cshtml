@@ -1,0 +1,146 @@
+﻿@* @model List<Seven.Models.Cart>
+
+@{
+    ViewData["Title"] = "Shopping Cart";
+}
+
+<h2>Shopping Cart</h2>
+
+<a class="btn btn-danger mb-3" href="@Url.Action("ClearCart", "Cart")">Clear Cart</a>
+
+@if (!Model.Any())
+{
+    <p>Your cart is empty.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Product ID</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.ProdID</td>
+                    <td>@item.Name</td>
+                    <td>@item.Price.ToString("F2")</td>
+                    <td>@item.Quantity</td>
+                    <td>@(item.Price* item.Quantity).ToString("F2")</td>
+                    <td>
+                        <a class="btn btn-sm btn-secondary"
+                           href="@Url.Action("DecreaseQuantity", "Cart", new { ProdID = item.ProdID })">
+                        </a>
+
+                        <span class="mx-1">@item.Quantity</span>
+
+                        <a class="btn btn-sm btn-secondary"
+                           href="@Url.Action("IncreaseQuantity", "Cart", new { ProdID = item.ProdID })">
+                        </a>
+
+                        <a class="btn btn-sm btn-danger ms-2"
+                           href="@Url.Action("RemoveItem", "Cart", new { ProdID = item.ProdID })">
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr>
+                <th colspan="4">Total:</th>
+                <th>
+                    @Model.Sum(item => item.Price * item.Quantity).ToString("F2")
+                </th>
+            </tr>
+        </tfoot>
+    </table>
+} *@
+
+
+@model List<Seven.Models.Cart>
+
+@{
+    ViewData["Title"] = "Shopping Cart";
+}
+
+<h2>Shopping Cart</h2>
+
+@if (TempData["OrderSuccess"] != null)
+{
+    <div class="alert alert-success">@TempData["OrderSuccess"]</div>
+}
+@if (TempData["OrderError"] != null)
+{
+    <div class="alert alert-danger">@TempData["OrderError"]</div>
+}
+
+<a class="btn btn-danger mb-3" href="@Url.Action("ClearCart", "Cart")">Clear Cart</a>
+
+@if (!Model.Any())
+{
+    <p>Your cart is empty.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Product ID</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.ProdID</td>
+                    <td>@item.Name</td>
+                    <td>@item.Price.ToString("F2")</td>
+                    <td>@item.Quantity</td>
+                    <td>@((item.Price * item.Quantity).ToString("F2"))</td>
+                    <td>
+                        <a class="btn btn-sm btn-secondary"
+                           href="@Url.Action("DecreaseQuantity", "Cart", new { ProdID = item.ProdID })">
+                            -
+                        </a>
+
+                        <span class="mx-1">@item.Quantity</span>
+
+                        <a class="btn btn-sm btn-secondary"
+                           href="@Url.Action("IncreaseQuantity", "Cart", new { ProdID = item.ProdID })">
+                            +
+                        </a>
+
+                        <a class="btn btn-sm btn-danger ms-2"
+                           href="@Url.Action("RemoveItem", "Cart", new { ProdID = item.ProdID })">
+                            Remove
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr>
+                <th colspan="4">Total:</th>
+                <th>
+                    @Model.Sum(item => item.Price * item.Quantity)
+                </th>
+            </tr>
+        </tfoot>
+    </table>
+    <a class="btn btn-outline-primary" href="@Url.Action("Index", "Products")">Continue Shopping</a>
+     <form asp-action="OrderNow" asp-controller="Cart" method="post">
+        <button type="submit" class="btn btn-success mt-3" asp-controller="Orders">Order Now</button>
+    </form> 
+}

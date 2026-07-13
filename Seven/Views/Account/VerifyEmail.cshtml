@@ -1,0 +1,30 @@
+﻿@model Seven.ViewModels.VerifyEmailViewModel
+@{
+    ViewData["Title"] = "Verify Email";
+}
+
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="card shadow p-4" style="width: 100%; max-width: 420px; border-top: 5px solid #0d6efd;">
+        <h2 class="text-center mb-4 text-primary">Verify Your Email</h2>
+
+        <form method="post" asp-action="VerifyEmail">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" placeholder="Enter your email to verify" />
+                <span asp-validation-for="Email" class="text-danger"></span>    
+            </div>
+
+            <div class="d-grid">
+                <button type="submit" class="btn btn-info text-white">Verify</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

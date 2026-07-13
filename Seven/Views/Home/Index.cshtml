@@ -1,0 +1,154 @@
+﻿@model IEnumerable<Seven.Models.Product>
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<!-- Bootstrap Carousel Slider -->
+<div id="mainCarousel" class="carousel slide mb-5" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+    </div>
+    <div class="carousel-inner rounded shadow">
+        <div class="carousel-item active">
+            <img src="/images/Vision-Pro.jpg" class="d-block mx-auto" style="max-width:100%; height:auto; object-fit:cover;" alt="Slide 1">
+            <div class="carousel-caption d-none d-md-block ">
+                <h5 style="color: #0d6efd;">Best Offers</h5>
+                <p style="color: #0d6efd;">Discover the latest deals on Seven Store!</p>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <img src="/images/24.2H-Galaxy-Unpacked-Launch-Announcement-News-Thumb.jpg" class="d-block mx-auto" style="max-width:100%; height:auto; object-fit:cover;" alt="Slide 2">
+            <div class="carousel-caption d-none d-md-block">
+                <h5 style="color: #0d6efd;">New Arrivals</h5>
+                <p style="color: #0d6efd;">Check out our newest products.</p>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <img src="/images/Amazon-Black-Friday-Apple-Sale-24-Hero.jpg" class="d-block w-100" class="d-block mx-auto" style="max-width:100%; height:auto; object-fit:cover;" alt="Slide 3">
+            <div class="carousel-caption d-none d-md-block">
+                <h5 style="color: #0d6efd;">Shop Now</h5>
+                <p style="color: #0d6efd;">Enjoy a unique shopping experience.</p>
+            </div>
+        </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel"  data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+    </button>
+</div>
+
+<div class="row align-items-center mb-5">
+    <div class="col-md-6 text-center text-md-start">
+        <h1 class="display-4 fw-bold mb-3">Welcome to Seven Store</h1>
+        <p class="lead mb-4">Discover the best products and special offers with an easy and fast shopping experience.</p>
+        <a href="/Products" class="btn btn-primary btn-lg px-4">Shop now<i class="bi bi-arrow-left-short"></i></a>
+    </div>
+    <div class="col-md-6 text-center">
+        <img src="~/images/Seven (2).jpg" class="img-fluid rounded shadow" alt="Shop Seven">
+    </div>
+</div>
+
+<div class="row text-center">
+    <div class="col-md-4 mb-4">
+        <div class="card border-0 shadow h-100">
+            <div class="card-body">
+                <i class="bi bi-truck display-4 text-primary mb-3"></i>
+                <h5 class="card-title">Fast delivery</h5>
+                <p class="card-text">Delivery service to all areas as quickly as possible.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card border-0 shadow h-100">
+            <div class="card-body">
+                <i class="bi bi-shield-check display-4 text-primary mb-3"></i>
+                <h5 class="card-title">Secure payment</h5>
+                <p class="card-text">Multiple payment methods, 100% secure.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card border-0 shadow h-100">
+            <div class="card-body">
+                <i class="bi bi-star display-4 text-primary mb-3"></i>
+                <h5 class="card-title">Original products</h5>
+                <p class="card-text">High quality from top brands.</p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Categories Section -->
+<div class="container mb-5">
+    <h2 class="mb-4">Browse By Category</h2>
+    <div class="row g-3 justify-content-center">
+        <div class="col-6 col-md-2 text-center">
+            <div class="card border-0 shadow-sm py-3">
+                <i class="bi bi-phone display-5 mb-2"></i>
+                <div>Phones</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-2 text-center">
+            <div class="card border-0 shadow-sm py-3">
+                <i class="bi bi-pc-display-horizontal display-5 mb-2"></i>
+                <div>Computers</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-2 text-center">
+            <div class="card border-0 shadow-sm py-3">
+                <i class="bi bi-smartwatch display-5 mb-2"></i>
+                <div>Smart Watches</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-2 text-center">
+            <div class="card border-0 shadow-sm py-3">
+                <i class="bi bi-camera display-5 mb-2"></i>
+                <div>Cameras</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-2 text-center">
+            <div class="card border-0 shadow-sm py-3">
+                <i class="bi bi-headphones display-5 mb-2"></i>
+                <div>Headphones</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-2 text-center">
+            <div class="card border-0 shadow-sm py-3">
+                <i class="bi bi-controller display-5 mb-2"></i>
+                <div>Gaming</div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Products Section -->
+<div class="container mb-5">
+    <h2 class="mb-4">New Arrival</h2>
+    <div class="row g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col-6 col-md-3">
+                <div class="card h-100 shadow-sm">
+                    <img src="@(string.IsNullOrEmpty(item.ImagePath) ? "/images/default-product.png" : item.ImagePath)" class="card-img-top" alt="@item.Name">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">@item.Name</h5>
+                        <p class="card-text">$@item.Price</p>
+                        <a asp-controller="Products" asp-action="Details" asp-route-id="@item.ProdID" class="btn btn-dark w-100">Details</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+
+<!-- Sale Banner -->
+<div class="bg-dark text-white text-center py-5 my-5" style="background: url('https://img.staticbg.com/deals/edm/topic/0_Picture_Style/collection-9343/pc/banner-up.jpg') center/cover;">
+    <h2 class="display-4 fw-bold">Big Summer Sale</h2>
+    <p class="lead">Discounts up to -50%</p>
+    <a href="#" class="btn btn-outline-light btn-lg">Shop Now</a>
+</div>
